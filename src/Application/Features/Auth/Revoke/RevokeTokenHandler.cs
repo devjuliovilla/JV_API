@@ -1,13 +1,13 @@
 using Application.Abstractions.Persistence;
 using Application.Exceptions;
 using Microsoft.EntityFrameworkCore;
-using MediatR;
+using Mediator;
 
 namespace Application.Features.Auth.Revoke;
 
-public class RevokeTokenHandler(IAppDbContext db) : IRequestHandler<RevokeTokenCommand, Unit>
+public class RevokeTokenHandler(IAppDbContext db) : ICommandHandler<RevokeTokenCommand>
 {
-    public async Task<Unit> Handle(RevokeTokenCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(RevokeTokenCommand request, CancellationToken cancellationToken)
     {
         var storedToken = await db.RefreshTokens
             .FirstOrDefaultAsync(rt => rt.Token == request.Token, cancellationToken)

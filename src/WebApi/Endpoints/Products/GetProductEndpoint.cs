@@ -1,6 +1,6 @@
 using Application.Features.Products.Common;
 using Application.Features.Products.Get;
-using MediatR;
+using Mediator;
 using WebApi.Constants;
 using WebApi.Endpoints.Abstractions;
 
@@ -11,10 +11,10 @@ public sealed class GetProductEndpoint : ProductsEndpoint
     public override void Map(RouteGroupBuilder group)
     {
         group.MapGet(ProductRoutes.ById, async (long id, 
-            ISender sender,
+            IMediator mediator,
             CancellationToken cancellationToken) =>
         {
-            var result = await sender.Send(new GetProductQuery(id), cancellationToken);
+            var result = await mediator.Send(new GetProductQuery(id), cancellationToken);
             return Results.Ok(result);
         })
         .AllowAnonymous()

@@ -12,7 +12,7 @@ If you're an AI coding agent picking this repo up cold, read [`AGENTS.md`](./AGE
 - ASP.NET Core Minimal APIs
 - Entity Framework Core 10
 - SQL Server
-- MediatR
+- Mediator
 - FluentValidation
 - Mapster
 - Sieve
@@ -80,7 +80,7 @@ Path: `src/Application`
 Contains:
 
 - feature folders grouped by business area
-- MediatR commands and queries
+- Mediator commands and queries
 - handlers
 - FluentValidation validators
 - request and response DTOs owned by each slice
@@ -151,7 +151,7 @@ For a typical request such as login:
 1. `POST /api/v1/auth/login` reaches `LoginEndpoint`.
 2. The endpoint receives `LoginRequest`.
 3. The endpoint creates `LoginCommand`.
-4. The endpoint sends the command with MediatR `ISender`.
+4. The endpoint sends the command with Mediator `IMediator`.
 5. `ValidationBehavior` runs `LoginValidator`.
 6. `LoginHandler` executes the use case through `IAppDbContext` and domain services.
 7. EF Core reads persisted data through `AppDbContext`.
@@ -270,7 +270,7 @@ Examples:
 - `LoginValidator`
 - `RegisterValidator`
 
-`ValidationBehavior<TRequest, TResponse>` runs all validators registered for the current MediatR request. Validation failures are converted to the custom `Application.Exceptions.ValidationException` and then mapped to HTTP `400` by `ExceptionHandlingMiddleware`.
+`ValidationBehavior<TRequest, TResponse>` runs all validators registered for the current Mediator message. Validation failures are converted to the custom `Application.Exceptions.ValidationException` and then mapped to HTTP `400` by `ExceptionHandlingMiddleware`.
 
 ## Exception Handling
 

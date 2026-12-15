@@ -30,7 +30,7 @@ public class DeleteProductHandlerTests : TestBase
         var handler = new DeleteProductHandler(context);
 
         // Act
-        var act = () => handler.Handle(new DeleteProductCommand(999), CancellationToken.None);
+        var act = () => handler.Handle(new DeleteProductCommand(999), CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<NotFoundException>(act);

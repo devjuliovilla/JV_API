@@ -2,7 +2,7 @@ using Application.Abstractions.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using MediatR;
+using Mediator;
 using Domain.Entities;
 using Domain.Abstractions.Services;
 using Domain.Settings;
@@ -16,9 +16,9 @@ public class LoginHandler(
     IAppDbContext db,
     IJwtService jwtService,
     IOptions<JwtOptions> jwtOptions,
-    ILogger<LoginHandler> logger) : IRequestHandler<LoginCommand, LoginResponse>
+    ILogger<LoginHandler> logger) : ICommandHandler<LoginCommand, LoginResponse>
 {
-    public async Task<LoginResponse> Handle(LoginCommand request, CancellationToken cancellationToken)
+    public async ValueTask<LoginResponse> Handle(LoginCommand request, CancellationToken cancellationToken)
     {
         var user = await db.Users
             .Include(u => u.UserRoles)

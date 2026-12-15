@@ -3,13 +3,13 @@ using Application.Exceptions;
 using Application.Features.Products.Common;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
-using MediatR;
+using Mediator;
 
 namespace Application.Features.Products.Update;
 
-public class UpdateProductHandler(IAppDbContext db) : IRequestHandler<UpdateProductCommand, ProductResponse>
+public class UpdateProductHandler(IAppDbContext db) : ICommandHandler<UpdateProductCommand, ProductResponse>
 {
-    public async Task<ProductResponse> Handle(UpdateProductCommand request, CancellationToken cancellationToken)
+    public async ValueTask<ProductResponse> Handle(UpdateProductCommand request, CancellationToken cancellationToken)
     {
         var product = await db.Products
             .Include(p => p.Category)

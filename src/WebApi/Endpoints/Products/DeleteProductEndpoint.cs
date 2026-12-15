@@ -1,5 +1,5 @@
 using Application.Features.Products.Delete;
-using MediatR;
+using Mediator;
 using WebApi.Constants;
 using WebApi.Endpoints.Abstractions;
 
@@ -10,10 +10,10 @@ public sealed class DeleteProductEndpoint : ProductsEndpoint
     public override void Map(RouteGroupBuilder group)
     {
         group.MapDelete(ProductRoutes.ById, async (long id, 
-            ISender sender,
+            IMediator mediator,
             CancellationToken cancellationToken) =>
         {
-            await sender.Send(new DeleteProductCommand(id), cancellationToken);
+            await mediator.Send(new DeleteProductCommand(id), cancellationToken);
             return Results.NoContent();
         })
         .RequireAuthorization()

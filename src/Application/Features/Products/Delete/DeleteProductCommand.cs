@@ -1,5 +1,5 @@
-using MediatR;
+using Mediator;
 
 namespace Application.Features.Products.Delete;
 
-public record DeleteProductCommand(long Id) : IRequest<Unit>;
+public record DeleteProductCommand(long Id) : ICommand;

@@ -1,7 +1,7 @@
 using Application.Abstractions.Persistence;
 using Application.Exceptions;
 using Microsoft.EntityFrameworkCore;
-using MediatR;
+using Mediator;
 using Domain.Abstractions.Services;
 using Domain.Settings;
 using Application.Features.Auth.Refresh;
@@ -9,9 +9,9 @@ using Microsoft.Extensions.Options;
 
 namespace Application.Features.Auth.Refresh;
 
-public class RefreshTokenHandler(IAppDbContext db, IJwtService jwtService, IOptions<JwtOptions> jwtOptions) : IRequestHandler<RefreshTokenCommand, RefreshTokenResponse>
+public class RefreshTokenHandler(IAppDbContext db, IJwtService jwtService, IOptions<JwtOptions> jwtOptions) : ICommandHandler<RefreshTokenCommand, RefreshTokenResponse>
 {
-    public async Task<RefreshTokenResponse> Handle(RefreshTokenCommand request, CancellationToken cancellationToken)
+    public async ValueTask<RefreshTokenResponse> Handle(RefreshTokenCommand request, CancellationToken cancellationToken)
     {
         var storedToken = await db.RefreshTokens
             .Include(rt => rt.User)

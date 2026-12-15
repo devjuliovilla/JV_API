@@ -32,7 +32,7 @@ public class GetProductHandlerTests : TestBase
         var handler = new GetProductHandler(context);
 
         // Act
-        var act = () => handler.Handle(new GetProductQuery(999), CancellationToken.None);
+        var act = () => handler.Handle(new GetProductQuery(999), CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<NotFoundException>(act);

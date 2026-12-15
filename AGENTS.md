@@ -50,11 +50,11 @@ features. To add a new use case, touch files in this order (illustrated with `Cr
 4. `src/Application/Features/Products/Common/ProductResponse.cs` — shared response used by
    Get/List/Update, annotated with `[Sieve(CanFilter=..., CanSort=...)]` for querying.
 5. `src/Application/Features/Products/Create/CreateProductRequest.cs` — plain HTTP-facing DTO.
-6. `.../Create/CreateProductCommand.cs` — `record ... : IRequest<CreateProductResponse>`.
+6. `.../Create/CreateProductCommand.cs` — `record ... : ICommand<CreateProductResponse>` (queries use `IQuery<TResponse>`; commands without a response use `ICommand`).
 7. `.../Create/CreateProductResponse.cs` — command-specific response (narrower than the shared
    `ProductResponse` — see "Response DTO rule" below).
 8. `.../Create/CreateProductValidator.cs` — `AbstractValidator<CreateProductCommand>`.
-9. `.../Create/CreateProductHandler.cs` — `IRequestHandler<TCommand, TResponse>`, uses
+9. `.../Create/CreateProductHandler.cs` — `ICommandHandler<TCommand, TResponse>` (or `IQueryHandler<TQuery, TResponse>`), returns `ValueTask<TResponse>`, uses
    `IAppDbContext` + Mapster `.Adapt<T>()`/`.ProjectToType<T>()`. Never inject the concrete
    `AppDbContext`.
 10. Route constants in `src/WebApi/Constants/ProductRoutes.cs` (reuse `ApiGroups`,
@@ -62,15 +62,15 @@ features. To add a new use case, touch files in this order (illustrated with `Cr
 11. `src/WebApi/Endpoints/Abstractions/ProductsEndpoint.cs` — one abstract base per area, fixes
     `Group`/`Tag`.
 12. `src/WebApi/Endpoints/Products/CreateProductEndpoint.cs` — concrete `IEndpoint`, maps the
-    route, builds the command, sends via `ISender`, `.RequireAuthorization()` or
+    route, builds the command, sends via `IMediator`, `.RequireAuthorization()` or
     `.AllowAnonymous()`.
 13. Test under `src/Tests/Products/` — see "Test pattern" below.
 14. Optional: an `.rest` file under `http/products/` for manual smoke testing.
 
-**No manual registration step exists anywhere** — both MediatR handlers/validators and
-`IEndpoint` implementations are discovered by assembly reflection:
-- `WebApi/Extensions/ApiServicesExtensions.cs` → `AddMediatR(...RegisterServicesFromAssembly...)`
-  + `AddValidatorsFromAssembly`.
+**No manual registration step exists anywhere** — Mediator handlers are registered by the source
+generator and validators/endpoints are discovered by assembly reflection:
+- `WebApi/Extensions/ApiServicesExtensions.cs` → `AddMediator(...)` (the `Mediator.SourceGenerator`
+  package belongs only in `WebApi`, never in `Application`) + `AddValidatorsFromAssembly`.
 - `WebApi/Endpoints/EndpointRegistration.cs` (`AddEndpoints`) and
   `WebApi/Extensions/EndpointExtensions.cs` (`MapEndpoints`) both scan for non-abstract
   `IEndpoint` implementers and wire them up. Dropping a new `IEndpoint` class into
@@ -80,6 +80,11 @@ features. To add a new use case, touch files in this order (illustrated with `Cr
 
 - **Naming**: file name matches class name; suffixes `*Command`/`*Query`, `*Handler`,
   `*Request`, `*Response`, `*Validator`, `*Endpoint`.
+- **Messaging**: commands implement `ICommand<TResponse>` (or `ICommand` when there is no
+  response), queries implement `IQuery<TResponse>`, and handlers return `ValueTask<TResponse>`.
+  Use `IMediator`, not `ISender`. `Application` references `Mediator.Abstractions`; `WebApi`
+  references `Mediator.SourceGenerator` (`PrivateAssets=all`) and calls `AddMediator(...)` with
+  `ServiceLifetime.Scoped` and `ValidationBehavior<,>` as pipeline behavior.
 - **Validators**: required for commands that carry a body (Create/Update). Parameterless
   queries and ID-only deletes (`GetProductQuery`, `GetProductsQuery`, `DeleteProductCommand`)
   intentionally have none — there's nothing to validate.

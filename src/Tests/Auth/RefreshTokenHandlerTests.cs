@@ -47,7 +47,7 @@ public class RefreshTokenHandlerTests : TestBase
         var handler = new RefreshTokenHandler(context, new FakeJwtService(), JwtOptions());
 
         // Act
-        var act = () => handler.Handle(new RefreshTokenCommand("missing"), CancellationToken.None);
+        var act = () => handler.Handle(new RefreshTokenCommand("missing"), CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<UnauthorizedException>(act);
@@ -71,7 +71,7 @@ public class RefreshTokenHandlerTests : TestBase
         var handler = new RefreshTokenHandler(context, new FakeJwtService(), JwtOptions());
 
         // Act
-        var act = () => handler.Handle(new RefreshTokenCommand("revoked-refresh-token"), CancellationToken.None);
+        var act = () => handler.Handle(new RefreshTokenCommand("revoked-refresh-token"), CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<UnauthorizedException>(act);

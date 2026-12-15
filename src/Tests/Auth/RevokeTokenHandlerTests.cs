@@ -40,7 +40,7 @@ public class RevokeTokenHandlerTests : TestBase
         var handler = new RevokeTokenHandler(context);
 
         // Act
-        var act = () => handler.Handle(new RevokeTokenCommand("missing"), CancellationToken.None);
+        var act = () => handler.Handle(new RevokeTokenCommand("missing"), CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<NotFoundException>(act);

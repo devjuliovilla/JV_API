@@ -38,7 +38,7 @@ public class UpdateProductHandlerTests : TestBase
         var command = new UpdateProductCommand(999, "Missing", null, 10m, 1);
 
         // Act
-        var act = () => handler.Handle(command, CancellationToken.None);
+        var act = () => handler.Handle(command, CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<NotFoundException>(act);

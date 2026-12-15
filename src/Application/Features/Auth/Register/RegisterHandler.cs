@@ -2,15 +2,15 @@ using Application.Abstractions.Persistence;
 using Application.Exceptions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using MediatR;
+using Mediator;
 using Domain.Entities;
 using Application.Features.Auth.Register;
 
 namespace Application.Features.Auth.Register;
 
-public class RegisterHandler(IAppDbContext db) : IRequestHandler<RegisterCommand, RegisterResponse>
+public class RegisterHandler(IAppDbContext db) : ICommandHandler<RegisterCommand, RegisterResponse>
 {
-    public async Task<RegisterResponse> Handle(RegisterCommand request, CancellationToken cancellationToken)
+    public async ValueTask<RegisterResponse> Handle(RegisterCommand request, CancellationToken cancellationToken)
     {
         if (await db.Users.AnyAsync(u => u.Username == request.Username, cancellationToken))
             throw new ConflictException("Username already exists");
