@@ -44,7 +44,7 @@ public class LoginHandlerTests : TestBase
         var handler = new LoginHandler(context, new FakeJwtService(), JwtOptions(), NullLogger<LoginHandler>.Instance);
 
         // Act
-        var act = () => handler.Handle(new LoginCommand("testuser", "WrongPassword"), CancellationToken.None);
+        var act = () => handler.Handle(new LoginCommand("testuser", "WrongPassword"), CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<UnauthorizedException>(act);
@@ -63,7 +63,7 @@ public class LoginHandlerTests : TestBase
         var handler = new LoginHandler(context, new FakeJwtService(), JwtOptions(), NullLogger<LoginHandler>.Instance);
 
         // Act
-        var act = () => handler.Handle(new LoginCommand("testuser", "Test123!"), CancellationToken.None);
+        var act = () => handler.Handle(new LoginCommand("testuser", "Test123!"), CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<UnauthorizedException>(act);

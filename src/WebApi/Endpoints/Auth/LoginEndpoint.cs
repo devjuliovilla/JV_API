@@ -1,5 +1,5 @@
 using Application.Features.Auth.Login;
-using MediatR;
+using Mediator;
 using WebApi.Constants;
 using WebApi.Endpoints.Abstractions;
 
@@ -10,11 +10,11 @@ public sealed class LoginEndpoint : AuthEndpoint
     public override void Map(RouteGroupBuilder group)
     {
         group.MapPost(AuthRoutes.Login, async (LoginRequest request, 
-            ISender sender,
+            IMediator mediator,
             CancellationToken cancellationToken) =>
         {
             var command = new LoginCommand(request.Username, request.Password);
-            var result = await sender.Send(command, cancellationToken);
+            var result = await mediator.Send(command, cancellationToken);
             return Results.Ok(result);
         })
         .AllowAnonymous()

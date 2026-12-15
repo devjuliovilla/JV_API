@@ -1,5 +1,5 @@
 using Application.Features.Auth.Revoke;
-using MediatR;
+using Mediator;
 using WebApi.Constants;
 using WebApi.Endpoints.Abstractions;
 
@@ -9,11 +9,11 @@ public sealed class RevokeTokenEndpoint : AuthEndpoint
 {
     public override void Map(RouteGroupBuilder group)
     {
-        group.MapPost(AuthRoutes.Revoke, async (RevokeTokenRequest request, ISender sender,
+        group.MapPost(AuthRoutes.Revoke, async (RevokeTokenRequest request, IMediator mediator,
             CancellationToken cancellationToken) =>
         {
             var command = new RevokeTokenCommand(request.RefreshToken);
-            await sender.Send(command, cancellationToken);
+            await mediator.Send(command, cancellationToken);
             return Results.NoContent();
         })
         .RequireAuthorization()

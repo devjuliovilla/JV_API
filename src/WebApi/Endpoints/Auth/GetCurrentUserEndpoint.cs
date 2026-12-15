@@ -1,5 +1,5 @@
 using Application.Features.Auth.Me;
-using MediatR;
+using Mediator;
 using WebApi.Constants;
 using WebApi.Endpoints.Abstractions;
 
@@ -9,10 +9,10 @@ public sealed class GetCurrentUserEndpoint : AuthEndpoint
 {
     public override void Map(RouteGroupBuilder group)
     {
-        group.MapGet(AuthRoutes.Me, async (ISender sender,
+        group.MapGet(AuthRoutes.Me, async (IMediator mediator,
             CancellationToken cancellationToken) =>
         {
-            var result = await sender.Send(new GetCurrentUserQuery(), cancellationToken);
+            var result = await mediator.Send(new GetCurrentUserQuery(), cancellationToken);
             return Results.Ok(result);
         })
         .RequireAuthorization()

@@ -18,7 +18,7 @@ public class RevokeTokenHandlerTests : TestBase
         {
             UserId = user.Id,
             Token = "refresh-token",
-            ExpiresAt = DateTime.UtcNow.AddDays(1)
+            ExpiresAt = DateTimeOffset.UtcNow.AddDays(1)
         });
         await context.SaveChangesAsync();
         var handler = new RevokeTokenHandler(context);
@@ -40,7 +40,7 @@ public class RevokeTokenHandlerTests : TestBase
         var handler = new RevokeTokenHandler(context);
 
         // Act
-        var act = () => handler.Handle(new RevokeTokenCommand("missing"), CancellationToken.None);
+        var act = () => handler.Handle(new RevokeTokenCommand("missing"), CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<NotFoundException>(act);

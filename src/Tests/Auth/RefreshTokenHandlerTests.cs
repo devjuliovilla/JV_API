@@ -20,7 +20,7 @@ public class RefreshTokenHandlerTests : TestBase
         {
             UserId = user.Id,
             Token = "old-refresh-token",
-            ExpiresAt = DateTime.UtcNow.AddDays(1)
+            ExpiresAt = DateTimeOffset.UtcNow.AddDays(1)
         });
         await context.SaveChangesAsync();
         var jwtService = new FakeJwtService { AccessToken = "new-access-token", RefreshToken = "new-refresh-token" };
@@ -47,7 +47,7 @@ public class RefreshTokenHandlerTests : TestBase
         var handler = new RefreshTokenHandler(context, new FakeJwtService(), JwtOptions());
 
         // Act
-        var act = () => handler.Handle(new RefreshTokenCommand("missing"), CancellationToken.None);
+        var act = () => handler.Handle(new RefreshTokenCommand("missing"), CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<UnauthorizedException>(act);
@@ -64,14 +64,14 @@ public class RefreshTokenHandlerTests : TestBase
         {
             UserId = user.Id,
             Token = "revoked-refresh-token",
-            ExpiresAt = DateTime.UtcNow.AddDays(1),
+            ExpiresAt = DateTimeOffset.UtcNow.AddDays(1),
             IsRevoked = true
         });
         await context.SaveChangesAsync();
         var handler = new RefreshTokenHandler(context, new FakeJwtService(), JwtOptions());
 
         // Act
-        var act = () => handler.Handle(new RefreshTokenCommand("revoked-refresh-token"), CancellationToken.None);
+        var act = () => handler.Handle(new RefreshTokenCommand("revoked-refresh-token"), CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<UnauthorizedException>(act);

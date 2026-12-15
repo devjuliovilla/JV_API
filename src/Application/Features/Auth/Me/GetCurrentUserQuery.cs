@@ -1,6 +1,6 @@
-using MediatR;
+using Mediator;
 using Application.Features.Auth.Me;
 
 namespace Application.Features.Auth.Me;
 
-public record GetCurrentUserQuery : IRequest<CurrentUserResponse>;
+public record GetCurrentUserQuery : IQuery<CurrentUserResponse>;

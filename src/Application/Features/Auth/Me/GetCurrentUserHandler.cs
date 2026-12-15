@@ -1,15 +1,15 @@
 using Application.Abstractions.Persistence;
 using Application.Exceptions;
 using Microsoft.EntityFrameworkCore;
-using MediatR;
+using Mediator;
 using Domain.Abstractions.Services;
 using Application.Features.Auth.Me;
 
 namespace Application.Features.Auth.Me;
 
-public class GetCurrentUserHandler(IAppDbContext db, ICurrentUserService currentUser) : IRequestHandler<GetCurrentUserQuery, CurrentUserResponse>
+public class GetCurrentUserHandler(IAppDbContext db, ICurrentUserService currentUser) : IQueryHandler<GetCurrentUserQuery, CurrentUserResponse>
 {
-    public async Task<CurrentUserResponse> Handle(GetCurrentUserQuery request, CancellationToken cancellationToken)
+    public async ValueTask<CurrentUserResponse> Handle(GetCurrentUserQuery request, CancellationToken cancellationToken)
     {
         var userId = currentUser.UserId ?? throw new UnauthorizedException("Not authenticated");
 

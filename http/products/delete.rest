@@ -1,8 +1,0 @@
-@baseUrl = https://localhost:7115
-@token = paste-access-token-here
-@productId = 1
-
-### Delete Product (soft delete)
-DELETE {{baseUrl}}/api/v1/products/{{productId}}
-Authorization: Bearer {{token}}
-

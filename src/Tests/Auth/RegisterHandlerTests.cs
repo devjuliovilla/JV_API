@@ -40,7 +40,7 @@ public class RegisterHandlerTests : TestBase
         var command = new RegisterCommand("testuser", "unique@test.com", "Test123!");
 
         // Act
-        var act = () => handler.Handle(command, CancellationToken.None);
+        var act = () => handler.Handle(command, CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<ConflictException>(act);
@@ -56,7 +56,7 @@ public class RegisterHandlerTests : TestBase
         var command = new RegisterCommand("uniqueuser", "test@test.com", "Test123!");
 
         // Act
-        var act = () => handler.Handle(command, CancellationToken.None);
+        var act = () => handler.Handle(command, CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<ConflictException>(act);
@@ -73,7 +73,7 @@ public class RegisterHandlerTests : TestBase
         var command = new RegisterCommand("newuser", "newuser@test.com", "Test123!");
 
         // Act
-        var act = () => handler.Handle(command, CancellationToken.None);
+        var act = () => handler.Handle(command, CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<InvalidOperationException>(act);

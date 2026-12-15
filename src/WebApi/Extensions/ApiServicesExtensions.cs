@@ -1,7 +1,7 @@
 using Application;
 using Application.Behaviors;
 using FluentValidation;
-using MediatR;
+using Mediator;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.OpenApi;
 using System.Threading.RateLimiting;
@@ -23,13 +23,14 @@ public static class ApiServicesExtensions
 
     private static IServiceCollection AddApplicationServices(this IServiceCollection services)
     {
-        services.AddMediatR(cfg =>
+        services.AddMediator(options =>
         {
-            cfg.RegisterServicesFromAssembly(typeof(AssemblyReference).Assembly);
-            cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+            options.ServiceLifetime = ServiceLifetime.Scoped;
+            options.Assemblies = [typeof(Application.AssemblyReference)];
+            options.PipelineBehaviors = [typeof(ValidationBehavior<,>)];
         });
 
-        services.AddValidatorsFromAssembly(typeof(AssemblyReference).Assembly);
+        services.AddValidatorsFromAssembly(typeof(Application.AssemblyReference).Assembly);
 
         return services;
     }

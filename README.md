@@ -1,4 +1,4 @@
-# JV API
+﻿# JV API
 
 JV API is a pragmatic .NET 10 Web API boilerplate for starting new API projects with the pieces that are usually needed from day one: Minimal APIs, vertical slices, CQRS-style handlers, validation, authentication, persistence, logging, Docker, seed data, and tests.
 
@@ -10,7 +10,7 @@ This repository is a starting point, not a finished production product. Security
 - ASP.NET Core Minimal APIs
 - Entity Framework Core 10
 - SQL Server
-- MediatR
+- Mediator
 - FluentValidation
 - Mapster
 - Sieve
@@ -78,7 +78,7 @@ Path: `src/Application`
 Contains:
 
 - feature folders grouped by business area
-- MediatR commands and queries
+- Mediator commands and queries
 - handlers
 - FluentValidation validators
 - request and response DTOs owned by each slice
@@ -142,7 +142,7 @@ For a typical request such as login:
 1. `POST /api/v1/auth/login` reaches `LoginEndpoint`.
 2. The endpoint receives `LoginRequest`.
 3. The endpoint creates `LoginCommand`.
-4. The endpoint sends the command with MediatR `ISender`.
+4. The endpoint sends the command with Mediator `IMediator`.
 5. `ValidationBehavior` runs `LoginValidator`.
 6. `LoginHandler` executes the use case through `IAppDbContext` and domain services.
 7. EF Core reads persisted data through `AppDbContext`.
@@ -244,7 +244,7 @@ Examples:
 - `LoginValidator`
 - `RegisterValidator`
 
-`ValidationBehavior<TRequest, TResponse>` runs all validators registered for the current MediatR request. Validation failures are converted to the custom `Application.Exceptions.ValidationException` and then mapped to HTTP `400` by `ExceptionHandlingMiddleware`.
+`ValidationBehavior<TRequest, TResponse>` runs all validators registered for the current Mediator message. Validation failures are converted to the custom `Application.Exceptions.ValidationException` and then mapped to HTTP `400` by `ExceptionHandlingMiddleware`.
 
 ## Exception Handling
 
@@ -708,7 +708,7 @@ For a new use case:
 4. Add request/response DTOs if the slice owns them.
 5. Add a validator when input validation is needed.
 6. Add an endpoint under `src/WebApi/Endpoints/<Area>/`.
-7. Use `ISender` in the endpoint to send the command/query.
+7. Use `IMediator` in the endpoint to send the command/query.
 8. Add constants for routes, names, tags, or descriptions when needed.
 9. Add tests for the handler and any important behavior.
 
@@ -770,3 +770,4 @@ Before using this template for a real public API, review:
 - review logging retention and sensitive log data
 - add integration tests around HTTP endpoints
 - add CI build and test workflow
+

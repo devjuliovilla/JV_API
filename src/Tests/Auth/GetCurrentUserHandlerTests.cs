@@ -33,7 +33,7 @@ public class GetCurrentUserHandlerTests : TestBase
         var handler = new GetCurrentUserHandler(context, new FakeCurrentUserService(null));
 
         // Act
-        var act = () => handler.Handle(new GetCurrentUserQuery(), CancellationToken.None);
+        var act = () => handler.Handle(new GetCurrentUserQuery(), CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<UnauthorizedException>(act);
@@ -47,7 +47,7 @@ public class GetCurrentUserHandlerTests : TestBase
         var handler = new GetCurrentUserHandler(context, new FakeCurrentUserService(999));
 
         // Act
-        var act = () => handler.Handle(new GetCurrentUserQuery(), CancellationToken.None);
+        var act = () => handler.Handle(new GetCurrentUserQuery(), CancellationToken.None).AsTask();
 
         // Assert
         await Assert.ThrowsAsync<NotFoundException>(act);
